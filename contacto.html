@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Contacto — RAPIMAQ E.I.R.L.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a class="brand" href="index.html">RAPI<span>MAQ</span></a>
+    <nav class="nav-links">
+      <a href="index.html#servicios">Servicios</a>
+      <a href="index.html#como-trabajamos">Cómo trabajamos</a>
+      <a href="index.html#cobertura">Cobertura</a>
+      <a href="contacto.html" aria-current="page">Contacto</a>
+    </nav>
+    <a class="btn btn-primary" href="https://wa.me/51966934715?text=Hola%20RAPIMAQ%2C%20quiero%20cotizar%20un%20trabajo" target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="wrap">
+    <h1>Cotiza tu obra sin costo</h1>
+    <p>Cuéntanos qué necesitas y te respondemos por WhatsApp. La visita técnica es gratuita.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap contact-grid">
+    <div>
+      <form id="form-contacto">
+        <div class="field">
+          <label for="nombre">Nombre completo</label>
+          <input type="text" id="nombre" name="nombre" required placeholder="Ej. Juan Pérez">
+        </div>
+        <div class="field">
+          <label for="telefono">Teléfono / WhatsApp</label>
+          <input type="tel" id="telefono" name="telefono" required placeholder="9XX XXX XXX">
+        </div>
+        <div class="field">
+          <label for="servicio">¿Qué necesitas?</label>
+          <select id="servicio" name="servicio" required>
+            <option value="" disabled selected>Elige un servicio</option>
+            <option>Alquiler de retroexcavadora</option>
+            <option>Demolición y eliminación</option>
+            <option>Concreto premezclado a domicilio</option>
+            <option>Construcción en general</option>
+            <option>Otro</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="mensaje">Cuéntanos sobre tu obra</label>
+          <textarea id="mensaje" name="mensaje" placeholder="Ubicación, tamaño del trabajo, fecha aproximada..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center; padding:16px;">Enviar por WhatsApp</button>
+        <p class="form-note">Al enviar, se abre WhatsApp con tu mensaje ya escrito para que solo lo confirmes.</p>
+      </form>
+    </div>
+
+    <div class="info-card">
+      <h3>Contacto directo</h3>
+      <div class="info-row">
+        <span class="label">WhatsApp</span>
+        <a href="https://wa.me/51966934715" target="_blank" rel="noopener">966 934 715</a>
+      </div>
+      <div class="info-row">
+        <span class="label">Llamada</span>
+        <a href="tel:+51966934715">966 934 715</a>
+      </div>
+      <div class="info-row">
+        <span class="label">Zona</span>
+        <span>Chimbote, Nuevo Chimbote y alrededores</span>
+      </div>
+      <div class="info-row">
+        <span class="label">RUC</span>
+        <span>20608823698</span>
+      </div>
+      <div class="info-row">
+        <span class="label">Facebook</span>
+        <a href="https://www.facebook.com/profile.php?id=61550097752905" target="_blank" rel="noopener">RAPIMAQ E.I.R.L.</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-inner">
+    <span>RAPIMAQ E.I.R.L. — RUC 20608823698</span>
+    <span>Chimbote y Nuevo Chimbote, Áncash, Perú</span>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('form-contacto').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var nombre = document.getElementById('nombre').value.trim();
+    var telefono = document.getElementById('telefono').value.trim();
+    var servicio = document.getElementById('servicio').value;
+    var mensaje = document.getElementById('mensaje').value.trim();
+
+    var texto = 'Hola RAPIMAQ, soy ' + nombre + ' (tel: ' + telefono + ').' +
+      ' Quiero cotizar: ' + servicio + '.' +
+      (mensaje ? ' Detalle: ' + mensaje : '');
+
+    var url = 'https://wa.me/51966934715?text=' + encodeURIComponent(texto);
+    window.open(url, '_blank');
+  });
+</script>
+
+</body>
+</html>
