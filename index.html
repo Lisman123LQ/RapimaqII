@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>RAPIMAQ E.I.R.L. — Alquiler de retroexcavadora y construcción en Chimbote</title>
+<meta name="description" content="Alquiler de retroexcavadora, demolición, concreto premezclado y construcción en Chimbote y Nuevo Chimbote. Visita técnica gratuita.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -15,20 +16,23 @@
   <div class="nav">
     <a class="brand" href="index.html">RAPI<span>MAQ</span></a>
     <nav class="nav-links">
-      <a href="#servicios">Servicios</a>
-      <a href="#como-trabajamos">Cómo trabajamos</a>
-      <a href="#cobertura">Cobertura</a>
+      <a href="servicios.html">Servicios</a>
+      <a href="como-trabajamos.html">Cómo trabajamos</a>
+      <a href="cobertura.html">Cobertura</a>
+      <a href="cotizador/">Cotizador</a>
       <a href="contacto.html">Contacto</a>
     </nav>
     <a class="btn btn-primary" href="https://wa.me/51966934715?text=Hola%20RAPIMAQ%2C%20quiero%20cotizar%20un%20trabajo" target="_blank" rel="noopener">WhatsApp</a>
   </div>
 </header>
 
-<section class="hero">
-  <div class="wrap hero-inner">
-    <div>
+<!-- ========== INICIO: CARRUSEL (solo HTML y CSS) ========== -->
+<section class="slider" aria-label="Presentación de RAPIMAQ">
+
+  <div class="slide" style="background-image:url('img/1al.png')">
+    <div class="slide-inner">
       <h1>Retroexcavadora, concreto y construcción para tu obra en <em>Chimbote</em></h1>
-      <p>Alquiler de retroexcavadora, demolición y eliminación, concreto premezclado a domicilio y construcción integral. Visita técnica gratuita en Chimbote, Nuevo Chimbote y alrededores.</p>
+      <p>Visita técnica gratuita en Chimbote, Nuevo Chimbote y alrededores.</p>
       <div class="hero-ctas">
         <a class="btn btn-primary" href="https://wa.me/51966934715?text=Hola%20RAPIMAQ%2C%20quiero%20cotizar%20un%20trabajo" target="_blank" rel="noopener">Cotiza gratis por WhatsApp</a>
         <a class="btn btn-ghost" style="color:var(--paper-on-dark); border-color:#5A564B;" href="tel:+51966934715">Llamar: 966 934 715</a>
@@ -39,23 +43,45 @@
         <span>Operando desde 2023</span>
       </div>
     </div>
-    <svg class="hero-art" viewBox="0 0 360 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <rect x="0" y="250" width="360" height="4" fill="#423E36"/>
-      <g stroke="#F2AE00" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round">
-        <rect x="60" y="150" width="120" height="70" rx="4"/>
-        <circle cx="90" cy="230" r="26" />
-        <circle cx="170" cy="230" r="26" />
-        <path d="M150 150 L210 90 L260 100"/>
-        <path d="M260 100 L300 150 L270 175 Z"/>
-      </g>
-      <g stroke="#8C8579" stroke-width="4" fill="none" stroke-linecap="round">
-        <rect x="76" y="168" width="46" height="34" rx="2"/>
-      </g>
-    </svg>
+  </div>
+
+  <div class="slide" style="background-image:url('img/alq.jpg')">
+    <div class="slide-inner">
+      <h2>Alquiler de <em>retroexcavadora</em></h2>
+      <p>Excavación y movimiento de tierra para tu obra, con operador y equipo listo.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="servicios.html#info-retroexcavadora">Ver servicio &rarr;</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide" style="background-image:url('img/premes1.jpg')">
+    <div class="slide-inner">
+      <h2>Concreto premezclado <em>a domicilio</em></h2>
+      <p>La dosificación exacta, con aditivo plastificante y retardante, sin desperdicio en obra.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="servicios.html#info-concreto">Ver servicio &rarr;</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide" style="background-image:url('img/construccion1.jpg')">
+    <div class="slide-inner">
+      <h2>Construcción <em>en general</em></h2>
+      <p>Desde los cimientos hasta los acabados, con personal calificado y precios accesibles.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="servicios.html#info-construccion">Ver servicio &rarr;</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="slider-dots" aria-hidden="true">
+    <span></span><span></span><span></span><span></span>
   </div>
 </section>
 
-<section id="servicios">
+<!-- ========== VISTA PREVIA DE SERVICIOS ========== -->
+<section>
   <div class="wrap">
     <div class="section-head">
       <span class="kicker">Servicios</span>
@@ -63,97 +89,74 @@
       <p>Cuatro frentes de trabajo, del movimiento de tierra al acabado final.</p>
     </div>
 
-    <div class="services">
-      <div class="service">
-        <svg class="icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 40h20"/><circle cx="12" cy="34" r="6"/><circle cx="24" cy="34" r="6"/><rect x="12" y="20" width="16" height="10" rx="1"/><path d="M22 20 L32 8 L40 12"/><path d="M40 12 L44 20 L37 24Z"/></svg>
-        <div>
+    <div class="service-cards">
+      <article class="s-card">
+        <div class="s-card-img" role="img" aria-label="Retroexcavadora de RAPIMAQ trabajando" style="background-image:url('img/alq.jpg')"></div>
+        <div class="s-card-details"><strong>Incluye</strong><ul><li>Excavación de cimientos y zanjas</li><li>Nivelación de terreno y rellenos</li><li>Por hora, por día o a todo costo</li></ul></div>
+        <div class="s-card-body">
           <h3>Alquiler de retroexcavadora</h3>
-          <p>Retroexcavadora disponible para excavación y movimiento de tierra en Chimbote, Nuevo Chimbote y alrededores.</p>
+          <p>Excavación y movimiento de tierra.</p>
+          <a class="btn btn-primary" href="servicios.html">Ver servicio &rarr;</a>
         </div>
-      </div>
+      </article>
 
-      <div class="service">
-        <svg class="icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 8 L14 22"/><circle cx="14" cy="28" r="6"/><path d="M6 40h30"/><path d="M20 22h14l-4 12H24Z"/></svg>
-        <div>
+      <article class="s-card">
+        <div class="s-card-img" role="img" aria-label="Demolición y eliminación de escombros" style="background-image:url('img/dem1.png')"></div>
+        <div class="s-card-details"><strong>Incluye</strong><ul><li>Muros, techos y losas</li><li>Retiro de escombros y desmonte</li><li>Terreno limpio y listo para construir</li></ul></div>
+        <div class="s-card-body">
           <h3>Demolición y eliminación</h3>
-          <p>Demolemos y retiramos escombros de tu obra. Cotización gratuita antes de empezar.</p>
+          <p>Demolemos y retiramos los escombros.</p>
+          <a class="btn btn-primary" href="servicios.html">Ver servicio &rarr;</a>
         </div>
-      </div>
+      </article>
 
-      <div class="service">
-        <svg class="icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 14 L34 14 L30 40 L18 40Z"/><path d="M14 14 L10 8 L38 8 L34 14"/><path d="M16 22h16"/><path d="M17 29h14"/></svg>
-        <div>
-          <h3>Concreto premezclado a domicilio</h3>
-          <p>Concreto con la dosificación exacta y aditivo plastificante y retardante incluido, sin errores de mezcla ni desperdicio en obra.</p>
+      <article class="s-card">
+        <div class="s-card-img" role="img" aria-label="Concreto premezclado entregado a domicilio" style="background-image:url('img/premes2.jpg')"></div>
+        <div class="s-card-details"><strong>Incluye</strong><ul><li>Aditivo plastificante y retardante</li><li>Dosificación exacta, sin desperdicio</li><li>Entrega en tu obra</li></ul></div>
+        <div class="s-card-body">
+          <h3>Concreto premezclado</h3>
+          <p>Dosificación exacta, a domicilio.</p>
+          <a class="btn btn-primary" href="servicios.html">Ver servicio &rarr;</a>
         </div>
-      </div>
+      </article>
 
-      <div class="service">
-        <svg class="icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 40V20l16-10 16 10v20"/><path d="M8 40h32"/><path d="M20 40V26h8v14"/></svg>
-        <div>
+      <article class="s-card">
+        <div class="s-card-img" role="img" aria-label="Obra de construcción de RAPIMAQ" style="background-image:url('img/construccion1.jpg')"></div>
+        <div class="s-card-details"><strong>Incluye</strong><ul><li>Obra gruesa y acabados</li><li>Ampliaciones y remodelaciones</li><li>A todo costo o solo mano de obra</li></ul></div>
+        <div class="s-card-body">
           <h3>Construcción en general</h3>
-          <p>Desde los cimientos hasta los acabados, con personal calificado y precios accesibles para personas naturales y empresas.</p>
+          <p>De los cimientos a los acabados.</p>
+          <a class="btn btn-primary" href="servicios.html">Ver servicio &rarr;</a>
         </div>
-      </div>
-    </div>
-
-    <div class="highlight" style="margin-top:44px;">
-      <div>
-        <h3>¿Sigues perdiendo tiempo mezclando concreto en obra?</h3>
-        <p style="margin-top:10px; color:var(--ink-soft);">La mala dosificación y el desperdicio de material cuestan dinero. Con concreto premezclado a domicilio, obtienes la cantidad exacta, sin errores ni retrasos.</p>
-      </div>
-      <ul>
-        <li>Aditivo plastificante y retardante</li>
-        <li>Reduce tiempos de construcción</li>
-        <li>Resistencia ideal garantizada para tu proyecto</li>
-      </ul>
+      </article>
     </div>
   </div>
 </section>
 
-<section id="como-trabajamos" style="background:var(--bg-soft); border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
+<!-- ========== ENLACES A OTRAS PÁGINAS ========== -->
+<section style="background:var(--bg-soft); border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
   <div class="wrap">
-    <div class="section-head">
-      <span class="kicker">Cómo trabajamos</span>
-      <h2>Tres pasos, sin sorpresas</h2>
-    </div>
-    <div class="process">
-      <div class="step">
-        <span class="num">1</span>
-        <h3>Nos escribes o llamas</h3>
-        <p>Nos cuentas qué necesitas para tu obra: excavación, demolición, concreto o construcción.</p>
-      </div>
-      <div class="step">
-        <span class="num">2</span>
-        <h3>Coordinamos la visita técnica</h3>
-        <p>Gratuita, para dimensionar el trabajo real antes de darte un precio.</p>
-      </div>
-      <div class="step">
-        <span class="num">3</span>
-        <h3>Ejecutamos el trabajo</h3>
-        <p>Con el equipo y material acordado, con personal calificado.</p>
-      </div>
+    <div class="teasers">
+      <a class="teaser" href="como-trabajamos.html">
+        <h3>Cómo trabajamos</h3>
+        <p>Tres pasos, sin sorpresas: nos escribes, visitamos tu obra y ejecutamos el trabajo.</p>
+        <span>Ver los pasos &rarr;</span>
+      </a>
+      <a class="teaser" href="cobertura.html">
+        <h3>Cobertura</h3>
+        <p>Trabajamos en Chimbote, Nuevo Chimbote y alrededores.</p>
+        <span>Ver zonas &rarr;</span>
+      </a>
     </div>
   </div>
 </section>
 
-<section id="cobertura" class="coverage">
-  <div class="wrap coverage-inner">
-    <h2>Trabajamos en Chimbote, Nuevo Chimbote y alrededores</h2>
-    <div class="coverage-places">
-      <span class="place">Chimbote</span>
-      <span class="place">Nuevo Chimbote</span>
-      <span class="place">Zonas aledañas</span>
-    </div>
-  </div>
-</section>
-
-<section id="contacto">
+<section>
   <div class="wrap">
     <div class="contact-box">
       <div>
         <h2>Cotiza tu obra sin costo</h2>
-        <p>Cuéntanos qué necesitas en nuestra página de contacto, o escríbenos directo por WhatsApp.</p>
+        <p>Elige el servicio que necesitas en nuestra página de contacto, o escríbenos directo por WhatsApp.</p>
         <div class="contact-meta">
           RAPIMAQ E.I.R.L. · RUC 20608823698<br>
           Chimbote y Nuevo Chimbote, Áncash, Perú

@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Contacto — RAPIMAQ E.I.R.L.</title>
+<meta name="description" content="Cotiza gratis con RAPIMAQ E.I.R.L. en Chimbote: retroexcavadora, demolición, concreto premezclado y construcción. Escríbenos por WhatsApp.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -15,52 +16,46 @@
   <div class="nav">
     <a class="brand" href="index.html">RAPI<span>MAQ</span></a>
     <nav class="nav-links">
-      <a href="index.html#servicios">Servicios</a>
-      <a href="index.html#como-trabajamos">Cómo trabajamos</a>
-      <a href="index.html#cobertura">Cobertura</a>
+      <a href="servicios.html">Servicios</a>
+      <a href="como-trabajamos.html">Cómo trabajamos</a>
+      <a href="cobertura.html">Cobertura</a>
+      <a href="cotizador/">Cotizador</a>
       <a href="contacto.html" aria-current="page">Contacto</a>
     </nav>
     <a class="btn btn-primary" href="https://wa.me/51966934715?text=Hola%20RAPIMAQ%2C%20quiero%20cotizar%20un%20trabajo" target="_blank" rel="noopener">WhatsApp</a>
   </div>
 </header>
 
-<section class="page-hero">
+<section class="page-hero hero-img" style="background-image:url('img/1al.png')">
   <div class="wrap">
     <h1>Cotiza tu obra sin costo</h1>
-    <p>Cuéntanos qué necesitas y te respondemos por WhatsApp. La visita técnica es gratuita.</p>
+    <p>Elige lo que necesitas y te respondemos por WhatsApp. La visita técnica es gratuita.</p>
   </div>
 </section>
 
 <section>
   <div class="wrap contact-grid">
     <div>
-      <form id="form-contacto">
-        <div class="field">
-          <label for="nombre">Nombre completo</label>
-          <input type="text" id="nombre" name="nombre" required placeholder="Ej. Juan Pérez">
-        </div>
-        <div class="field">
-          <label for="telefono">Teléfono / WhatsApp</label>
-          <input type="tel" id="telefono" name="telefono" required placeholder="9XX XXX XXX">
-        </div>
-        <div class="field">
-          <label for="servicio">¿Qué necesitas?</label>
-          <select id="servicio" name="servicio" required>
-            <option value="" disabled selected>Elige un servicio</option>
-            <option>Alquiler de retroexcavadora</option>
-            <option>Demolición y eliminación</option>
-            <option>Concreto premezclado a domicilio</option>
-            <option>Construcción en general</option>
-            <option>Otro</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="mensaje">Cuéntanos sobre tu obra</label>
-          <textarea id="mensaje" name="mensaje" placeholder="Ubicación, tamaño del trabajo, fecha aproximada..."></textarea>
-        </div>
-        <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center; padding:16px;">Enviar por WhatsApp</button>
-        <p class="form-note">Al enviar, se abre WhatsApp con tu mensaje ya escrito para que solo lo confirmes.</p>
-      </form>
+      <h2 class="wa-title">¿Qué necesitas?</h2>
+      <p class="wa-hint">Toca una opción y se abrirá WhatsApp con tu mensaje ya escrito. Solo lo envías.</p>
+
+      <div class="wa-options">
+        <a class="wa-option" href="https://wa.me/51966934715?text=Hola%20RAPIMAQ%2C%20quiero%20cotizar%20el%20alquiler%20de%20una%20retroexcavadora" target="_blank" rel="noopener">
+          <span>Alquiler de retroexcavadora<small>Excavación y movimiento de tierra</small></span>
+        </a>
+        <a class="wa-option" href="https://wa.me/51966934715?text=Hola%20RAPIMAQ%2C%20quiero%20cotizar%20una%20demolici%C3%B3n%20y%20eliminaci%C3%B3n%20de%20escombros" target="_blank" rel="noopener">
+          <span>Demolición y eliminación<small>Retiro de escombros</small></span>
+        </a>
+        <a class="wa-option" href="https://wa.me/51966934715?text=Hola%20RAPIMAQ%2C%20quiero%20cotizar%20concreto%20premezclado%20a%20domicilio" target="_blank" rel="noopener">
+          <span>Concreto premezclado a domicilio<small>Con aditivo plastificante y retardante</small></span>
+        </a>
+        <a class="wa-option" href="https://wa.me/51966934715?text=Hola%20RAPIMAQ%2C%20quiero%20cotizar%20un%20trabajo%20de%20construcci%C3%B3n%20en%20general" target="_blank" rel="noopener">
+          <span>Construcción en general<small>De los cimientos a los acabados</small></span>
+        </a>
+        <a class="wa-option" href="https://wa.me/51966934715?text=Hola%20RAPIMAQ%2C%20quiero%20hacer%20una%20consulta" target="_blank" rel="noopener">
+          <span>Otra consulta<small>Cuéntanos qué necesitas</small></span>
+        </a>
+      </div>
     </div>
 
     <div class="info-card">
@@ -95,23 +90,6 @@
     <span>Chimbote y Nuevo Chimbote, Áncash, Perú</span>
   </div>
 </footer>
-
-<script>
-  document.getElementById('form-contacto').addEventListener('submit', function (e) {
-    e.preventDefault();
-    var nombre = document.getElementById('nombre').value.trim();
-    var telefono = document.getElementById('telefono').value.trim();
-    var servicio = document.getElementById('servicio').value;
-    var mensaje = document.getElementById('mensaje').value.trim();
-
-    var texto = 'Hola RAPIMAQ, soy ' + nombre + ' (tel: ' + telefono + ').' +
-      ' Quiero cotizar: ' + servicio + '.' +
-      (mensaje ? ' Detalle: ' + mensaje : '');
-
-    var url = 'https://wa.me/51966934715?text=' + encodeURIComponent(texto);
-    window.open(url, '_blank');
-  });
-</script>
 
 </body>
 </html>
