@@ -205,6 +205,30 @@ header {
   padding-top: 16px;
 }
 
+/*logo*/
+.brand { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 22px; text-decoration: none; color: #221F1C; }
+.brand span { color: #B0472B; }
+
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.brand span {
+  font-family: 'Work Sans', sans-serif;
+  font-weight: 500;
+  font-size: 15px;
+  color: #221F1C;
+  border-bottom: 2px solid transparent;
+  padding-bottom: 2px;
+}
+.brand:hover span { border-bottom-color: #F2AE00; }
+
+/* LOGO - regla final, siempre gana */
+.logo-rapimaq {
+  height: 48px !important;
+  width: 48px !important;
+  border-radius: 50% !important;
+  object-fit: cover !important;
+  display: block !important;
+}
+
 /* Puntitos de abajo que marcan en qué imagen vas */
 .slider-dots {
   position: absolute;
