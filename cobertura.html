@@ -8,25 +8,35 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
 <header>
-  <div class="nav">
-<a class="brand" href="index.html">
-  <img src="img/logo.jpg" alt="RAPIMAQ E.I.R.L." class="logo-rapimaq">
-  <span>Inicio</span>
-</a>   
- <nav class="nav-links">
-      <a href="servicios.html">Servicios</a>
-      <a href="como-trabajamos.html">Cómo trabajamos</a>
-      <a href="cobertura.html" aria-current="page">Cobertura</a>
-      <a href="cotizador/">Cotizador</a>
-      <a href="contacto.html">Contacto</a>
-    </nav>
-    <a class="btn btn-primary" href="https://wa.me/51966934715?text=Hola%20RAPIMAQ%2C%20quiero%20cotizar%20un%20trabajo" target="_blank" rel="noopener">WhatsApp</a>
-  </div>
+  <nav class="navbar navbar-expand-lg">
+    <div class="container-fluid wrap">
+      <a class="navbar-brand brand d-flex align-items-center" href="index.html">
+        <img src="img/logo.jpg" alt="RAPIMAQ E.I.R.L." class="logo-rapimaq">
+        <span>Inicio</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menuPrincipal">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
+          <li class="nav-item"><a class="nav-link" href="servicios.html">Servicios</a></li>
+          <li class="nav-item"><a class="nav-link" href="como-trabajamos.html">Cómo trabajamos</a></li>
+          <li class="nav-item"><a class="nav-link active" href="cobertura.html">Cobertura</a></li>
+          <li class="nav-item"><a class="nav-link" href="cotizador/">Cotizador</a></li>
+          <li class="nav-item"><a class="nav-link" href="contacto.html">Contacto</a></li>
+          <li class="nav-item mt-2 mt-lg-0">
+            <a class="btn btn-primary" href="https://wa.me/51966934715?text=Hola%20RAPIMAQ%2C%20quiero%20cotizar%20un%20trabajo" target="_blank" rel="noopener">WhatsApp</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
 </header>
 
 <!-- ========== 1. FRANJA OSCURA ========== -->
@@ -175,5 +185,6 @@
   </div>
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

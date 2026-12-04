@@ -50,48 +50,56 @@ img { max-width: 100%; display: block; }
 }
 
 /* ===========================================
-   MENÚ DE ARRIBA
+   MENÚ DE ARRIBA (Bootstrap navbar)
    =========================================== */
 header {
   position: sticky;
   top: 0;
-  background: #E7E2D6;
-  border-bottom: 1px solid #C9C1AE;
+  z-index: 1030;
 }
 
-.nav {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 16px 24px;
-  max-width: 1080px;
-  margin: 0 auto;
-  gap: 16px;
+.navbar {
+  background: #E7E2D6;
+  border-bottom: 1px solid #C9C1AE;
+  padding: 8px 0;
 }
 
 .brand {
-  font-family: 'Oswald', sans-serif;
-  font-weight: 700;
-  font-size: 22px;
-  text-decoration: none;
-  color: #221F1C;
-}
-.brand span { color: #B0472B; }
-
-.nav-links {
   display: flex;
-  gap: 28px;
-  font-size: 15px;
-  font-weight: 500;
-}
-.nav-links a {
+  align-items: center;
+  gap: 10px;
   text-decoration: none;
+}
+.brand span {
+  font-family: 'Work Sans', sans-serif;
+  font-weight: 500;
+  font-size: 15px;
+  color: #221F1C;
   border-bottom: 2px solid transparent;
   padding-bottom: 2px;
 }
-.nav-links a:hover,
-.nav-links a[aria-current="page"] {
-  border-bottom-color: #F2AE00;
+.brand:hover span { border-bottom-color: #F2AE00; }
+
+/* LOGO - tamaño fijo, siempre gana */
+.logo-rapimaq {
+  height: 48px !important;
+  width: 48px !important;
+  border-radius: 50% !important;
+  object-fit: cover !important;
+  display: block !important;
+}
+
+.nav-link {
+  color: #221F1C !important;
+  font-weight: 500;
+}
+.nav-link:hover,
+.nav-link.active {
+  color: #B0472B !important;
+}
+
+.navbar-toggler {
+  border-color: #C9C1AE;
 }
 
 /* Botones */
@@ -106,8 +114,15 @@ header {
   text-decoration: none;
   border: none;
 }
-.btn-primary { background: #B0472B; color: #fff; }
-.btn-primary:hover { background: #953a22; }
+.btn-primary {
+  background-color: #B0472B !important;
+  border-color: #B0472B !important;
+  color: #fff;
+}
+.btn-primary:hover {
+  background-color: #953a22 !important;
+  border-color: #953a22 !important;
+}
 .btn-ghost { border: 1.5px solid #26241F; color: #221F1C; background: transparent; }
 
 /* ===========================================
@@ -203,30 +218,6 @@ header {
   color: #A69E8C;
   border-top: 1px solid #4B4740;
   padding-top: 16px;
-}
-
-/*logo*/
-.brand { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 22px; text-decoration: none; color: #221F1C; }
-.brand span { color: #B0472B; }
-
-.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
-.brand span {
-  font-family: 'Work Sans', sans-serif;
-  font-weight: 500;
-  font-size: 15px;
-  color: #221F1C;
-  border-bottom: 2px solid transparent;
-  padding-bottom: 2px;
-}
-.brand:hover span { border-bottom-color: #F2AE00; }
-
-/* LOGO - regla final, siempre gana */
-.logo-rapimaq {
-  height: 48px !important;
-  width: 48px !important;
-  border-radius: 50% !important;
-  object-fit: cover !important;
-  display: block !important;
 }
 
 /* Puntitos de abajo que marcan en qué imagen vas */
@@ -578,29 +569,13 @@ footer {
 }
 
 /* ===========================================
-   AJUSTES PARA CELULAR
-   =========================================== */
-@media (max-width: 720px) {
-  .nav { flex-wrap: wrap; }
-  .nav-links {
-    order: 3;
-    width: 100%;
-    gap: 18px;
-    overflow-x: auto;
-    font-size: 14px;
-  }
-  .slider { min-height: 560px; }
-  .slide h1, .slide h2 { font-size: 28px; }
-}
-
-/* ===========================================
    VENTANA DE "MÁS INFORMACIÓN" (solo CSS, sin JavaScript)
    Se abre con un enlace #info-... y se cierra con #lista
    =========================================== */
 .modal {
   position: fixed;
   inset: 0;
-  z-index: 100;
+  z-index: 1100;
   display: none;
   align-items: center;
   justify-content: center;
@@ -802,3 +777,11 @@ footer {
   background: rgba(20, 19, 16, 0.65);
 }
 .hero-img > .wrap { position: relative; }
+
+/* ===========================================
+   AJUSTES PARA CELULAR
+   =========================================== */
+@media (max-width: 720px) {
+  .slider { min-height: 560px; }
+  .slide h1, .slide h2 { font-size: 28px; }
+}
