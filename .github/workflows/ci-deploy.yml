@@ -1,0 +1,36 @@
+name: CI — Calidad y Compilación (Módulo III)
+
+on:
+  push:
+    branches: [main, modulo-3-infraestructura-ti]
+  pull_request:
+    branches: [main]
+
+jobs:
+  calidad-y-build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: cotizador-rapimaq
+    steps:
+      - name: Clonar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: cotizador-rapimaq/package-lock.json
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Ejecutar pruebas unitarias y seguridad (Vitest)
+        run: npm test
+
+      - name: Verificar compilación de producción (Vite)
+        env:
+          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
+        run: npm run build

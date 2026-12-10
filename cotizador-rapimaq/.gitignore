@@ -1,0 +1,12 @@
+# Dependencias y compilaciones locales
+node_modules/
+dist/
+.env
+.env.local
+.env.*.local
+
+# Reportes temporales de Playwright y Vitest
+playwright-report/
+test-results/
+coverage/
+*.log
