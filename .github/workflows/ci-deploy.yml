@@ -1,15 +1,10 @@
-name: CI/CD — Pruebas, Compilación y Despliegue (Módulo III)
+name: CI — Calidad y Compilación (Módulo III)
 
 on:
   push:
-    branches: [main]
+    branches: [main, modulo-3-infraestructura-ti]
   pull_request:
     branches: [main]
-
-permissions:
-  contents: read
-  pages: write
-  id-token: write
 
 jobs:
   calidad-y-build:
@@ -31,29 +26,11 @@ jobs:
       - name: Instalar dependencias
         run: npm ci
 
-      - name: Ejecutar pruebas unitarias (Vitest)
+      - name: Ejecutar pruebas unitarias y seguridad (Vitest)
         run: npm test
 
-      - name: Compilar cotizador para producción
+      - name: Verificar compilación de producción (Vite)
         env:
           VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
           VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
-        run: npm run build:portal
-
-      - name: Empaquetar artefacto de GitHub Pages
-        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: "."
-
-  deploy:
-    needs: calidad-y-build
-    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Publicar en GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+        run: npm run build
