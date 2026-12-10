@@ -37,15 +37,15 @@ CREATE POLICY "public_select_tarifas"
   TO anon, authenticated
   USING (activo = true);
 
--- 2. Función RPC parametrizada: valida límites, sanitiza cliente y calcula montos en servidor
+-- 2. Función RPC parametrizada (SECURITY INVOKER: respeta RLS nativo y evita manipulación de precios)
 CREATE OR REPLACE FUNCTION public.registrar_cotizacion_segura(
   p_cliente TEXT,
   p_servicio_id TEXT,
   p_cantidad NUMERIC
 )
-RETURNS public.cotizaciones
+RETURNS JSONB
 LANGUAGE plpgsql
-SECURITY DEFINER
+SECURITY INVOKER
 SET search_path = public
 AS $$
 DECLARE
@@ -54,10 +54,9 @@ DECLARE
   v_subtotal NUMERIC(12, 2);
   v_igv NUMERIC(12, 2);
   v_total NUMERIC(12, 2);
-  v_registro public.cotizaciones%ROWTYPE;
 BEGIN
   -- Sanitización básica y validación de longitud
-  v_cliente_limpio := trim(regexp_replace(coalesce(p_cliente, ''), '[<>`"'';]', '', 'g'));
+  v_cliente_limpio := trim(regexp_replace(coalesce(p_cliente, ''), '<[^>]*>|[<>`"'';]', '', 'g'));
   IF char_length(v_cliente_limpio) < 3 OR char_length(v_cliente_limpio) > 100 THEN
     RAISE EXCEPTION 'Nombre de cliente inválido (debe tener entre 3 y 100 caracteres).';
   END IF;
@@ -93,10 +92,19 @@ BEGIN
     v_igv,
     v_total,
     'Pendiente'
-  )
-  RETURNING * INTO v_registro;
+  );
 
-  RETURN v_registro;
+  RETURN jsonb_build_object(
+    'ok', true,
+    'cliente', v_cliente_limpio,
+    'servicio', v_tarifa.nombre,
+    'cantidad', ROUND(p_cantidad, 2),
+    'unidad', v_tarifa.unidad,
+    'subtotal', v_subtotal,
+    'igv', v_igv,
+    'total', v_total,
+    'estado', 'Pendiente'
+  );
 END;
 $$;
 
